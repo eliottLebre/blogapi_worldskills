@@ -1,0 +1,10 @@
+RewriteEngine On
+# redirection de api/post/:id/comments
+RewriteRule ^api/([a-zA-Z]+)/([0-9]+)/([a-zA-Z]+)$ index.php?option=$1&route=$3&id=$2 [L]
+# redirection de api/comments/:id
+RewriteRule ^api/([a-zA-Z]+)/([0-9]+)$ index.php?route=$1&id=$2 [L]
+# redirection de /test vers index.php?route=test
+RewriteRule ^api/([a-zA-Z]+)$ index.php?route=$1 [L]
+
+# Récupération des authorizations dans la variable $_SERVER (MAMP)
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
